@@ -42,7 +42,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 updateScroll();
 
-// Real Brand Logos (21 extracted exact logos + 3 text badges waiting for uploads)
+// Real Brand Logos (all 24 client logos)
 const BRANDS = [
   { name: 'Aquaguard', img: './assets/brands/aquaguard.webp', bg: 'bg-white' },
   { name: 'Dhathri Ayurveda', img: './assets/brands/dhathri.webp', bg: 'bg-white' },
@@ -77,12 +77,12 @@ function brandTileHtml(b) {
   return `<div class="logo-box logo-text-tile" title="${b.name}">${b.name}</div>`;
 }
 
-// Fill homepage scrolling logo marquee with the 21 real logos (duplicated for seamless loop)
+// Fill homepage scrolling logo marquee with all 24 real logos (duplicated for seamless loop; duplicate hidden in reduced-motion)
 const logoTrack = document.getElementById('brand-marquee-track');
 if (logoTrack) {
   const realLogos = BRANDS.filter((b) => b.img);
   const markup = realLogos.map(brandTileHtml).join('');
-  logoTrack.innerHTML = markup + markup;
+  logoTrack.innerHTML = `<div class="logo-set">${markup}</div><div class="logo-set marquee-dup" aria-hidden="true">${markup}</div>`;
 }
 
 // Reels data
