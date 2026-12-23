@@ -207,6 +207,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .bg-thinc { background: #FEEB22; border-color: #E2D115; }
 .bg-exceedios { background: #3A3B3D; border-color: #505154; }
 .bg-black { background: #000000; border-color: #262626; }
+.bg-intellectra { background: #232323; border-color: #363636; }
+.bg-workconnect { background: #FBF6E8; border-color: #E3DAC3; }
 .logo-text-tile {
   display: grid;
   place-items: center;

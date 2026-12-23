@@ -65,9 +65,9 @@ const BRANDS = [
   { name: 'Borrow & Lend', img: './assets/brands/borrow-lend.jpg', bg: 'bg-white' },
   { name: 'Arcadea Builders', img: './assets/brands/arcadea.jpg', bg: 'bg-white' },
   { name: 'Juan Co', img: './assets/brands/juanco.png', bg: 'bg-white' },
-  { name: 'Mattancherry Kitchen', img: null, bg: 'logo-text-tile' },
-  { name: 'Intellectra Tech', img: null, bg: 'logo-text-tile' },
-  { name: 'Work Connect TVM', img: null, bg: 'logo-text-tile' }
+  { name: 'Mattancherry Kitchen', img: './assets/brands/mattancherry-kitchen.png', bg: 'bg-white' },
+  { name: 'Intellectra Tech', img: './assets/brands/intellectra-tech.jpg', bg: 'bg-intellectra' },
+  { name: 'Work & Connect TVM', img: './assets/brands/work-connect-tvm.jpg', bg: 'bg-workconnect' }
 ];
 
 function brandTileHtml(b) {
@@ -102,7 +102,7 @@ const REELS = {
     caption: 'Qatar, we’ve met before. 🇶🇦🍔\n\nJanuary 2026. Hermanos landed at the Qatar International Food Festival.\n\nNow we’re getting ready for something permanent.\n\nBorn in Malta. Coming to Doha.\nWho’s ready for the first bite? 👀🔥'
   },
   DgsK0cCpAB5: {
-    brand: 'Work Connect TVM',
+    brand: 'Work & Connect TVM',
     meta: '@therahulpradeep · Dec 2026 · 1.7K likes · 386 comments',
     title: 'Started a hangout group in Trivandrum',
     thumb: './assets/reels/DgsK0cCpAB5.jpg',
