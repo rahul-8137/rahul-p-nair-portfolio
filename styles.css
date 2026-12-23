@@ -163,6 +163,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .stat-pill { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
 .stat-pill strong { font-size: clamp(1.7rem, 2.5vw, 2.25rem); font-weight: 500; letter-spacing: -0.03em; color: var(--ink); }
 .stat-pill span { font-size: 0.88rem; color: var(--muted); }
+.stat-u { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.16em; text-decoration-color: var(--gold); color: var(--ink-soft); }
 .stat-sep { color: var(--gold); font-size: 0.72rem; flex: none; }
 
 @keyframes scrollLeft {
@@ -988,7 +989,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .stats-set {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px 24px;
     padding-right: 0;
     align-items: start;
