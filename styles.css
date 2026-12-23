@@ -365,6 +365,14 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .work-body h3 { font-size: clamp(1.32rem, 1.85vw, 1.62rem); font-weight: 500; letter-spacing: -0.028em; line-height: 1.15; }
 .work-body p { margin-top: 8px; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.54; }
 .work-bullets { margin: 16px 0 22px; display: grid; gap: 6px; padding-left: 16px; list-style: disc; color: var(--muted); font-size: 0.88rem; }
+.work-note {
+  margin: -6px 0 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  line-height: 1.52;
+  color: var(--muted);
+}
 .work-body .btn { margin-top: auto; }
 
 /* Consulting Works Detail Page Cards */
