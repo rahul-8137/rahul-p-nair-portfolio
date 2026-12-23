@@ -54,6 +54,7 @@ svg { width: 1.12em; height: 1.12em; flex: none; }
 .container { width: min(100% - 2 * clamp(20px, 5vw, 64px), 1240px); margin-inline: auto; }
 
 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: -0.01em; }
+.em-u { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.14em; text-decoration-color: rgba(201, 173, 126, 0.72); }
 .label { display: inline-block; font: 500 0.68rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); }
 
 /* Buttons */
@@ -120,7 +121,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   margin-bottom: 24px;
 }
 .dot-sage { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); }
-.hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.65rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.04em; max-width: 12ch; }
+.hero h1 { font-size: clamp(2.4rem, 4.6vw, 4.25rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; max-width: 14ch; }
 .hero h1 em { font-size: 1.12em; }
 .hero-lead { margin-top: 20px; max-width: 40ch; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.62; color: var(--ink-soft); }
 .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
