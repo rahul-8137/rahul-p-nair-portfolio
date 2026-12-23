@@ -15,7 +15,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Scroll line & active menu item
+// Scroll progress line & active nav link
 const scrollBar = document.getElementById('scroll-bar');
 const navLinks = Array.from(navMenu.querySelectorAll('a'));
 const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
@@ -42,18 +42,53 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 updateScroll();
 
-// Reels data (plain human copy + real local cover images)
+// Real Brand Logos (21 extracted exact logos + 3 text badges waiting for uploads)
+const BRANDS = [
+  { name: 'Aquaguard', img: './assets/brands/aquaguard.webp', bg: 'bg-white' },
+  { name: 'Dhathri Ayurveda', img: './assets/brands/dhathri.webp', bg: 'bg-white' },
+  { name: 'Lakza Gold & Diamonds', img: './assets/brands/lakza.webp', bg: 'bg-burgundy' },
+  { name: 'Marine World', img: './assets/brands/marine-world.webp', bg: 'bg-indigo' },
+  { name: 'Ocular Optics', img: './assets/brands/ocular.webp', bg: 'bg-white' },
+  { name: 'Al Telal', img: './assets/brands/telal.webp', bg: 'bg-white' },
+  { name: 'Hermanos Burgers', img: './assets/brands/hermanos.jpg', bg: 'bg-white' },
+  { name: 'HiKitty UK', img: './assets/brands/hikitty.jpg', bg: 'bg-white' },
+  { name: 'Ekaa Design Collective', img: './assets/brands/ekaa.jpg', bg: 'bg-ekaa' },
+  { name: 'Akam Mental Health', img: './assets/brands/akam.jpg', bg: 'bg-white' },
+  { name: 'THiNC Institute', img: './assets/brands/thinc.jpg', bg: 'bg-thinc' },
+  { name: 'Exceedios', img: './assets/brands/exceedios.png', bg: 'bg-exceedios' },
+  { name: 'Techtau', img: './assets/brands/techtau.png', bg: 'bg-white' },
+  { name: 'Global Service Solutions', img: './assets/brands/gss.jpg', bg: 'bg-white' },
+  { name: 'Alwakas Fiberglass', img: './assets/brands/alwakas.jpg', bg: 'bg-white' },
+  { name: 'Uni Ark Study Abroad', img: './assets/brands/uniark.jpg', bg: 'bg-white' },
+  { name: 'Bookworks', img: './assets/brands/bookworks.png', bg: 'bg-white' },
+  { name: 'Evergreen Power', img: './assets/brands/evergreen.png', bg: 'bg-black' },
+  { name: 'Borrow & Lend', img: './assets/brands/borrow-lend.jpg', bg: 'bg-white' },
+  { name: 'Arcadea Builders', img: './assets/brands/arcadea.jpg', bg: 'bg-white' },
+  { name: 'Juan Co', img: './assets/brands/juanco.png', bg: 'bg-white' },
+  { name: 'Mattancherry Kitchen', img: null, bg: 'logo-text-tile' },
+  { name: 'Intellectra Tech', img: null, bg: 'logo-text-tile' },
+  { name: 'Work Connect TVM', img: null, bg: 'logo-text-tile' }
+];
+
+function brandTileHtml(b) {
+  if (b.img) {
+    return `<div class="logo-box ${b.bg}" title="${b.name}"><img src="${b.img}" loading="lazy" alt="${b.name}"></div>`;
+  }
+  return `<div class="logo-box logo-text-tile" title="${b.name}">${b.name}</div>`;
+}
+
+// Fill homepage scrolling logo marquee with the 21 real logos (duplicated for seamless loop)
+const logoTrack = document.getElementById('brand-marquee-track');
+if (logoTrack) {
+  const realLogos = BRANDS.filter((b) => b.img);
+  const markup = realLogos.map(brandTileHtml).join('');
+  logoTrack.innerHTML = markup + markup;
+}
+
+// Reels data
 const REEL_ORDER = [
-  'DePWMUpO_wt',
-  'DgsK0cCpAB5',
-  'DeziujJzwjq',
-  'DfCU_M0k5uQ',
-  'DfKUoldgVk3',
-  'De9fLg_PfLe',
-  'DgADwrlTaUa',
-  'DdbPwcVsrnJ',
-  'DgACPIyTqxR',
-  'De_yTtCBB9D'
+  'DePWMUpO_wt', 'DgsK0cCpAB5', 'DeziujJzwjq', 'DfCU_M0k5uQ', 'DfKUoldgVk3',
+  'De9fLg_PfLe', 'DgADwrlTaUa', 'DdbPwcVsrnJ', 'DgACPIyTqxR', 'De_yTtCBB9D'
 ];
 
 const REELS = {
@@ -149,15 +184,6 @@ const REELS = {
   }
 };
 
-const ALL_BRANDS = [
-  'Akam Mental Health', 'Al Telal', 'Alwakas Fiberglass', 'Aquaguard',
-  'Arcadea Builders', 'Bookworks', 'Borrow & Lend', 'Dhathri Ayurveda Hospital',
-  'Ekaa Design Collective', 'Evergreen Power', 'Exceedios', 'Global Service Solutions',
-  'Hermanos Burgers', 'HiKitty UK', 'Intellectra Tech', 'Juan Co',
-  'Lakza Gold & Diamonds', 'Marine World', 'Mattancherry Kitchen', 'Ocular Optics',
-  'Techtau', 'THiNC Institute', 'Uni Ark', 'Work Connect TVM'
-];
-
 // Filter chips
 const chips = document.querySelectorAll('.chip');
 const items = Array.from(document.querySelectorAll('.reel-item'));
@@ -180,7 +206,7 @@ chips.forEach((chip) => {
   });
 });
 
-// Popup modal (Reels + Brands)
+// Shared Modal (Reels, All 24 Brand Logos, Zoomed Review Screenshots)
 const modal = document.getElementById('modal');
 const modalKicker = document.getElementById('modal-kicker');
 const modalBody = document.getElementById('modal-body');
@@ -219,18 +245,34 @@ function openReel(code) {
 document.querySelectorAll('[data-reel]').forEach((btn) => {
   btn.addEventListener('click', () => openReel(btn.dataset.reel));
 });
+
 document.getElementById('open-brands').addEventListener('click', () => {
   currentIdx = -1;
   modalKicker.textContent = 'All 24 brands';
   modalPrev.hidden = true;
   modalNext.hidden = true;
   modalBody.innerHTML = `
-    <h2 id="modal-title" style="margin-bottom:14px">Brands I’ve worked with</h2>
-    <ul class="brands-list">${ALL_BRANDS.map((b) => `<li>${b}</li>`).join('')}</ul>
+    <h2 id="modal-title" style="margin-bottom:18px;font-size:1.45rem">Brands I’ve worked with</h2>
+    <div class="brands-logo-grid">
+      ${BRANDS.map((b) => `<div class="brand-grid-item">${brandTileHtml(b)}<span>${b.name}</span></div>`).join('')}
+    </div>
   `;
   modal.showModal();
   modalBody.scrollTop = 0;
 });
+
+document.querySelectorAll('[data-zoom]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    currentIdx = -1;
+    modalKicker.textContent = btn.dataset.caption || 'Review screenshot';
+    modalPrev.hidden = true;
+    modalNext.hidden = true;
+    modalBody.innerHTML = `<img class="zoom-img" src="${btn.dataset.zoom}" alt="${btn.dataset.caption || 'Review screenshot'}">`;
+    modal.showModal();
+    modalBody.scrollTop = 0;
+  });
+});
+
 modalPrev.addEventListener('click', () => {
   if (currentIdx < 0) return;
   openReel(REEL_ORDER[(currentIdx - 1 + REEL_ORDER.length) % REEL_ORDER.length]);
@@ -267,7 +309,7 @@ copyEmail.addEventListener('click', async () => {
   copyEmail.querySelector('span').textContent = 'Copied!';
   copyStatus.textContent = 'Email copied.';
   setTimeout(() => {
-    copyEmail.querySelector('span').textContent = 'Copy';
+    copyEmail.querySelector('span').textContent = 'Copy Email';
     copyStatus.textContent = '';
   }, 2200);
 });
@@ -293,5 +335,5 @@ briefForm.addEventListener('submit', (e) => {
 document.getElementById('copy-brief').addEventListener('click', async () => {
   const { body } = makeNote();
   await copyText(body);
-  briefStatus.textContent = 'Copied! Paste it into a DM.';
+  briefStatus.textContent = 'Copied! Paste it into WhatsApp or a DM.';
 });

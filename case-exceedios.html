@@ -10,9 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.3 0-.5.1-.6l.4-.4c.1-.1.2-.3.2-.4s0-.3 0-.4-.5-1.3-.7-1.7-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5s1.7 2.6 4.2 3.7c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2c.2-.5.2-1 .1-1.1s-.2-.2-.5-.3Z"/></symbol>
+  </svg>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="./index.html"><span class="brand-dot" aria-hidden="true"></span><span>RAHUL P NAIR</span></a>
@@ -55,7 +60,7 @@
         <li>Helped write the script for his 12-hour YouTube Google Ads course and linked it from his pinned X post.</li>
       </ul>
       <figure class="case-figure">
-        <img src="./assets/work/post.webp" width="604" height="554" alt="Kamil Kozar X post offering a free SEO guide">
+        <img src="./assets/work/post.webp" width="604" height="554" alt="Kamil Kozar X post offering a free SEO guide" data-zoom="./assets/work/post.webp" data-caption="One of our free-guide posts on X — 63K views and 520 comments.">
         <figcaption>One of our free-guide posts on X. Over 63K views and 520 comments asking for the guide.</figcaption>
       </figure>
     </section>
@@ -70,16 +75,46 @@
         <li>The 12-hour YouTube video pulled <strong>38K+ views</strong> and <strong>1.8K new subscribers</strong>.</li>
       </ul>
       <figure class="case-figure">
-        <img src="./assets/work/exceedios.webp" width="867" height="538" alt="Kamil Kozar YouTube channel with the 12-hour Google Ads course">
+        <img src="./assets/work/exceedios.webp" width="867" height="538" alt="Kamil Kozar YouTube channel with the 12-hour Google Ads course" data-zoom="./assets/work/exceedios.webp" data-caption="Kamil's YouTube channel with the 12-hour course I helped script.">
         <figcaption>Kamil&rsquo;s YouTube channel featuring the 12-hour course I helped script.</figcaption>
       </figure>
       <p class="nda-line">Note: Most of my writing for Kamil is private under an NDA, so I only show public posts and final numbers here.</p>
     </section>
 
-    <div class="case-quote">
-      <blockquote>&ldquo;I also see more people are going through my YT course, the engagement is really giving a boost to my profile.&rdquo;</blockquote>
-      <cite>Kamil Kozar &mdash; Founder, Exceedios</cite>
-    </div>
+    <section class="case-block case-block-wide">
+      <div>
+        <span class="label">Screenshots</span>
+        <h2 style="margin-top:8px">Messages from <em>Kamil</em></h2>
+        <p style="margin-top:8px;color:var(--muted);font-size:0.94rem">Real chats showing the results and feedback. Tap any screenshot to zoom in.</p>
+      </div>
+
+      <div class="proof-grid">
+        <figure class="proof-card proof-wide">
+          <img src="./assets/proof/kamil-yt-course.png" loading="lazy" alt="Kamil confirming more people are going through his YouTube course from pinned tweet" data-zoom="./assets/proof/kamil-yt-course.png" data-caption="Kamil saying our X posts were sending more people straight to his YouTube course.">
+          <figcaption>Kamil confirming our X posts sent more people straight from his pinned tweet to his YouTube course.</figcaption>
+        </figure>
+
+        <figure class="proof-card">
+          <img src="./assets/proof/kamil-content-great.png" loading="lazy" alt="Kamil praising the content Rahul wrote" data-zoom="./assets/proof/kamil-content-great.png" data-caption="Quick feedback after Kamil checked the content batch.">
+          <figcaption>Kamil&rsquo;s note right after reading the new content batch.</figcaption>
+        </figure>
+
+        <figure class="proof-card">
+          <img src="./assets/proof/kamil-engagement.png" loading="lazy" alt="Kamil praising Rahul's X engagement work" data-zoom="./assets/proof/kamil-engagement.png" data-caption="Kamil sharing that daily X engagement was going great.">
+          <figcaption>Feedback on the daily replies and engagement I ran on his X account.</figcaption>
+        </figure>
+
+        <figure class="proof-card">
+          <img src="./assets/proof/kamil-telegram-2.jpg" loading="lazy" alt="Telegram chat congratulating Kamil on 3200 followers" data-zoom="./assets/proof/kamil-telegram-2.jpg" data-caption="Telegram chat when Kamil hit 3,200 followers and thanked me for the draft.">
+          <figcaption>Chat from when his page crossed <strong>3,200 followers</strong> &mdash; &ldquo;brooo this is sooo good&rdquo; and &ldquo;Thank you for your help!!!&rdquo;</figcaption>
+        </figure>
+
+        <figure class="proof-card">
+          <img src="./assets/proof/kamil-telegram-1.jpg" loading="lazy" alt="Telegram chat showing giveaway doc feedback and ~100 followers/month via engagement" data-zoom="./assets/proof/kamil-telegram-1.jpg" data-caption="Kamil praising the giveaway draft and noting ~100 followers a month just from replies.">
+          <figcaption>Feedback on the giveaway draft and reaching nearly <strong>100 followers a month</strong> just from engagement.</figcaption>
+        </figure>
+      </div>
+    </section>
 
     <div class="case-next">
       <div class="contact-buttons" style="margin-top:0">
@@ -89,7 +124,7 @@
       </div>
       <div class="contact-buttons" style="margin-top:0">
         <a class="btn btn-gold" href="./case-thinc.html">Next: THiNC Case Study &rarr;</a>
-        <a class="btn btn-line" href="./index.html#contact">Talk to Me</a>
+        <a class="btn btn-wa" href="https://wa.me/918075837653" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
       </div>
     </div>
   </main>
@@ -99,10 +134,33 @@
       <div><strong>RAHUL P NAIR</strong><span>&copy; 2026</span></div>
       <div class="footer-links">
         <a href="./index.html">Home</a>
-        <a href="./resume.html">Resume</a>
+        <a href="./case-thinc.html">THiNC</a>
         <a href="./index.html#contact">Contact</a>
       </div>
     </div>
   </footer>
+
+  <dialog class="modal" id="zoom-modal" aria-label="Screenshot preview">
+    <div class="modal-head">
+      <span class="label" id="zoom-cap">Screenshot</span>
+      <button type="button" class="icon-btn" id="zoom-close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body"><img class="zoom-img" id="zoom-img" src="" alt=""></div>
+  </dialog>
+  <script>
+    const zm = document.getElementById('zoom-modal');
+    const zi = document.getElementById('zoom-img');
+    const zc = document.getElementById('zoom-cap');
+    document.querySelectorAll('[data-zoom]').forEach((el) => {
+      el.addEventListener('click', () => {
+        zi.src = el.dataset.zoom;
+        zi.alt = el.alt || 'Proof screenshot';
+        zc.textContent = el.dataset.caption || 'Screenshot';
+        zm.showModal();
+      });
+    });
+    document.getElementById('zoom-close').addEventListener('click', () => zm.close());
+    zm.addEventListener('click', (e) => { if (e.target === zm) zm.close(); });
+  </script>
 </body>
 </html>
