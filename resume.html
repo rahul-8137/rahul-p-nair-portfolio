@@ -10,12 +10,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F7F4EE;
-      --paper: #FCFBF8;
-      --ink: #181613;
-      --muted: #666057;
-      --cobalt: #7F5F35;
-      --line: #DDD6C9;
+      --bg: #0B0A09;
+      --paper: #151310;
+      --ink: #F2EDE4;
+      --muted: #9C9486;
+      --cobalt: #C9AD7E;
+      --line: rgba(242, 237, 228, 0.14);
     }
     * { box-sizing: border-box; }
     body {
@@ -126,7 +126,7 @@
       color: var(--muted);
     }
     ul { margin: 0; padding-left: 18px; }
-    li { margin-bottom: 4px; font-size: 13.8px; color: #24262B; }
+    li { margin-bottom: 4px; font-size: 13.8px; color: #CFC8BC; }
     .edu {
       display: flex;
       justify-content: space-between;
@@ -135,16 +135,19 @@
       margin-bottom: 5px;
     }
     .edu span { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--muted); }
-    .skills p { font-size: 13.8px; margin-bottom: 5px; color: #24262B; }
+    .skills p { font-size: 13.8px; margin-bottom: 5px; color: #CFC8BC; }
     @media (max-width: 640px) {
       .sheet { padding: 30px 22px; border-radius: 0; margin-bottom: 0; }
       .contact { align-items: flex-start; }
     }
     @media print {
       @page { margin: 13mm; size: A4; }
-      body { background: #fff; font-size: 12.8px; }
+      body { background: #fff; color: #111; font-size: 12.8px; }
       .toolbar { display: none; }
-      .sheet { border: 0; border-radius: 0; margin: 0; padding: 0; box-shadow: none; max-width: none; }
+      .sheet { border: 0; border-radius: 0; margin: 0; padding: 0; box-shadow: none; max-width: none; background: #fff; }
+      li, .skills p { color: #222; }
+      header { border-bottom-color: #111; }
+      h2, .role { color: #6E522C; }
       .job { break-inside: avoid; }
     }
   </style>
