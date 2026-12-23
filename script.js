@@ -187,7 +187,6 @@ const REELS = {
 // Filter chips
 const chips = document.querySelectorAll('.chip');
 const items = Array.from(document.querySelectorAll('.reel-item'));
-const countLabel = document.getElementById('reel-count');
 chips.forEach((chip) => {
   chip.addEventListener('click', () => {
     const f = chip.dataset.filter;
@@ -196,13 +195,10 @@ chips.forEach((chip) => {
       c.classList.toggle('active', on);
       c.setAttribute('aria-pressed', String(on));
     });
-    let shown = 0;
     items.forEach((el) => {
       const match = f === 'all' || el.dataset.brand === f;
       el.classList.toggle('hidden', !match);
-      if (match) shown += 1;
     });
-    countLabel.textContent = shown === 1 ? '1 video' : `${shown} videos`;
   });
 });
 

@@ -242,8 +242,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   position: relative; height: clamp(230px, 24vw, 310px); overflow: hidden;
   background: #171512; display: grid; place-items: center;
 }
-.work-media-ex { background: radial-gradient(circle at 25% 85%, #2D251C, #14120F 72%); padding: 20px; }
-.work-media-ex img { max-width: 78%; max-height: 96%; width: auto; height: auto; border-radius: 10px; border: 1px solid var(--line-strong); }
+.work-media-ex-logo { background: #3A3B3D; padding: 36px; }
+.work-media-ex-logo img { width: auto; height: auto; max-width: 62%; max-height: 78%; object-fit: contain; }
 .work-media-thinc-logo { background: #FEEB22; padding: 36px; }
 .work-media-thinc-logo img { width: auto; height: auto; max-width: 62%; max-height: 78%; object-fit: contain; }
 .work-body { padding: 26px 28px 28px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
