@@ -324,9 +324,47 @@ function makeNote() {
 }
 briefForm.addEventListener('submit', (e) => {
   e.preventDefault();
+  const to = 'rahulpnair12@gmail.com';
   const { subject, body } = makeNote();
-  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=rahulpnair12@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  const win = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-  if (!win) window.location.href = gmailUrl;
+  const encTo = encodeURIComponent(to);
+  const encSub = encodeURIComponent(subject);
+  const encBody = encodeURIComponent(body);
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const mailtoUrl = `mailto:${to}?subject=${encSub}&body=${encBody}`;
+
+  if (isIOS) {
+    // Open native Gmail app compose directly so To, Subject, and Body stay pre-filled
+    const iosGmail = `googlegmail:///co?to=${encTo}&subject=${encSub}&body=${encBody}`;
+    let leftPage = false;
+    const onLeave = () => { leftPage = true; };
+    const onVis = () => { if (document.hidden) leftPage = true; };
+    window.addEventListener('pagehide', onLeave, { once: true });
+    document.addEventListener('visibilitychange', onVis);
+    window.location.href = iosGmail;
+    briefStatus.textContent = 'Opening Gmail with your message ready.';
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('pagehide', onLeave);
+      if (!leftPage && !document.hidden) {
+        window.location.href = mailtoUrl;
+      }
+    }, 1200);
+    return;
+  }
+
+  if (isAndroid) {
+    // mailto data URI scoped to Gmail app so To, Subject, and Body always pre-fill reliably
+    const androidGmail = `intent:${to}?subject=${encSub}&body=${encBody}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(mailtoUrl)};end`;
+    window.location.href = androidGmail;
+    briefStatus.textContent = 'Opening Gmail with your message ready.';
+    return;
+  }
+
+  // Desktop: Gmail Web compose pre-fills To, Subject, and Body reliably
+  const gmailWeb = `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSub}&body=${encBody}`;
+  const win = window.open(gmailWeb, '_blank', 'noopener,noreferrer');
+  if (!win) window.location.href = gmailWeb;
   briefStatus.textContent = 'Opening Gmail.';
 });
