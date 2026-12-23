@@ -325,11 +325,8 @@ function makeNote() {
 briefForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const { subject, body } = makeNote();
-  window.location.href = `mailto:rahulpnair12@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  briefStatus.textContent = 'Opening your email app.';
-});
-document.getElementById('copy-brief').addEventListener('click', async () => {
-  const { body } = makeNote();
-  await copyText(body);
-  briefStatus.textContent = 'Copied! Paste it into WhatsApp or a DM.';
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=rahulpnair12@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const win = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+  if (!win) window.location.href = gmailUrl;
+  briefStatus.textContent = 'Opening Gmail.';
 });
