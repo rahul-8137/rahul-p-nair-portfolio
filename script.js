@@ -282,34 +282,6 @@ modal.addEventListener('click', (e) => {
   if (e.target === modal) modal.close();
 });
 
-// Copy helpers
-async function copyText(str) {
-  try {
-    await navigator.clipboard.writeText(str);
-  } catch {
-    const t = document.createElement('textarea');
-    t.value = str;
-    t.style.position = 'fixed';
-    t.style.opacity = '0';
-    document.body.appendChild(t);
-    t.select();
-    document.execCommand('copy');
-    t.remove();
-  }
-}
-
-const copyEmail = document.getElementById('copy-email');
-const copyStatus = document.getElementById('copy-status');
-copyEmail.addEventListener('click', async () => {
-  await copyText(copyEmail.dataset.copy);
-  copyEmail.querySelector('span').textContent = 'Copied!';
-  copyStatus.textContent = 'Email copied.';
-  setTimeout(() => {
-    copyEmail.querySelector('span').textContent = 'Copy Email';
-    copyStatus.textContent = '';
-  }, 2200);
-});
-
 const briefForm = document.getElementById('brief-form');
 const briefStatus = document.getElementById('brief-status');
 function makeNote() {
