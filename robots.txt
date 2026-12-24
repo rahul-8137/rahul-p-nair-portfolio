@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rahul-8137.github.io/rahul-p-nair-portfolio/sitemap.xml
