@@ -3,32 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rahul P Nair — Resume</title>
+  <title>Rahul P Nair - Resume</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #0B0A09;
-      --paper: #151310;
-      --ink: #F2EDE4;
-      --muted: #9C9486;
-      --cobalt: #C9AD7E;
-      --line: rgba(242, 237, 228, 0.14);
-    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 400 14.5px/1.55 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+      background: #0B0A09;
+      color: #161616;
+      font: 400 10.2pt/1.42 Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    a:hover { color: var(--cobalt); text-decoration: underline; }
+    a { color: #161616; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
     .toolbar {
       max-width: 820px;
-      margin: 24px auto 0;
+      margin: 20px auto 0;
       padding: 0 20px;
       display: flex;
       justify-content: space-between;
@@ -42,112 +33,122 @@
       gap: 8px;
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid var(--ink);
+      border: 1px solid rgba(242, 237, 228, 0.25);
       background: transparent;
-      color: var(--ink);
-      font: 600 13.5px/1 inherit;
+      color: #F2EDE4;
+      font: 600 13.5px/1 system-ui, -apple-system, sans-serif;
       cursor: pointer;
     }
     .btn-primary {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--bg);
+      background: #C9AD7E;
+      border-color: #C9AD7E;
+      color: #0B0A09;
     }
+
     .sheet {
       max-width: 820px;
-      margin: 18px auto 48px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 50px 54px;
-      box-shadow: 0 20px 60px rgba(17, 18, 20, 0.06);
+      margin: 16px auto 48px;
+      background: #FFFFFF;
+      padding: 36px 44px;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     }
+
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-      border-bottom: 2px solid var(--ink);
+      text-align: left;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid #161616;
     }
     h1 {
       margin: 0;
-      font-size: 36px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: #111111;
     }
-    .role {
-      margin: 8px 0 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--cobalt);
+    .headline {
+      margin: 4px 0 6px;
+      font-size: 10pt;
+      font-weight: 700;
+      color: #2B2B2B;
     }
     .contact {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 3px;
-      font: 500 12.5px/1.4 'IBM Plex Mono', ui-monospace, monospace;
-      color: var(--muted);
+      font-size: 9.2pt;
+      color: #333333;
+      line-height: 1.45;
     }
-    section { margin-bottom: 22px; }
+
+    section { margin-bottom: 12px; }
     section:last-child { margin-bottom: 0; }
     h2 {
-      margin: 0 0 10px;
-      font: 600 11px/1 'IBM Plex Mono', ui-monospace, monospace;
-      letter-spacing: 0.14em;
+      margin: 0 0 6px;
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cobalt);
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--line);
+      color: #111111;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #CCCCCC;
     }
-    p { margin: 0; }
-    .job { margin-bottom: 16px; }
+    p { margin: 0; font-size: 9.6pt; color: #222222; }
+
+    .job { margin-bottom: 10px; }
     .job:last-child { margin-bottom: 0; }
     .job-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
     .job-head h3 {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 10.2pt;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      color: #111111;
     }
     .job-head span {
-      font: 500 12px/1 'IBM Plex Mono', ui-monospace, monospace;
-      color: var(--muted);
+      font-size: 9.2pt;
+      font-weight: 600;
+      color: #444444;
+      white-space: nowrap;
     }
-    ul { margin: 0; padding-left: 18px; }
-    li { margin-bottom: 4px; font-size: 13.8px; color: #CFC8BC; }
-    .edu {
+    ul { margin: 0; padding-left: 16px; }
+    li { margin-bottom: 3px; font-size: 9.5pt; color: #222222; line-height: 1.38; }
+    li:last-child { margin-bottom: 0; }
+
+    .skills p { margin-bottom: 3px; font-size: 9.4pt; line-height: 1.38; }
+    .skills p:last-child { margin-bottom: 0; }
+
+    .edu-row {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       gap: 12px;
-      font-size: 13.8px;
-      margin-bottom: 5px;
+      font-size: 9.5pt;
+      margin-bottom: 3px;
     }
-    .edu span { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: var(--muted); }
-    .skills p { font-size: 13.8px; margin-bottom: 5px; color: #CFC8BC; }
+    .edu-row:last-child { margin-bottom: 0; }
+    .edu-row span { font-size: 9.2pt; color: #444444; white-space: nowrap; }
+
     @media (max-width: 640px) {
-      .sheet { padding: 30px 22px; border-radius: 0; margin-bottom: 0; }
-      .contact { align-items: flex-start; }
+      .sheet { padding: 24px 18px; border-radius: 0; margin-bottom: 0; }
+      .job-head { flex-direction: column; gap: 2px; }
     }
+
     @media print {
-      @page { margin: 13mm; size: A4; }
-      body { background: #fff; color: #111; font-size: 12.8px; }
+      @page { size: A4; margin: 11mm 13mm; }
+      body { background: #FFFFFF; }
       .toolbar { display: none; }
-      .sheet { border: 0; border-radius: 0; margin: 0; padding: 0; box-shadow: none; max-width: none; background: #fff; }
-      li, .skills p { color: #222; }
-      header { border-bottom-color: #111; }
-      h2, .role { color: #6E522C; }
+      .sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
       .job { break-inside: avoid; }
     }
   </style>
@@ -155,83 +156,80 @@
 <body>
   <div class="toolbar">
     <a class="btn" href="./index.html">&larr; Back to portfolio</a>
-    <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+    <a class="btn btn-primary" href="./assets/Rahul_P_Nair_Resume.pdf" download="Rahul_P_Nair_Resume.pdf">Download PDF</a>
   </div>
 
   <main class="sheet">
     <header>
-      <div>
-        <h1>RAHUL P NAIR</h1>
-        <p class="role">Content Strategist &middot; Copywriter &middot; Content Writer</p>
-      </div>
-      <div class="contact">
-        <span>Trivandrum, Kerala</span>
-        <a href="tel:+918075837653">+91 80758 37653</a>
-        <a href="mailto:rahulpnair12@gmail.com">rahulpnair12@gmail.com</a>
-        <a href="https://www.linkedin.com/in/rahulpradeep22/" target="_blank" rel="noopener noreferrer">linkedin.com/in/rahulpradeep22</a>
-        <a href="https://x.com/thebrandxguy" target="_blank" rel="noopener noreferrer">x.com/thebrandxguy</a>
-      </div>
+      <h1>RAHUL P NAIR</h1>
+      <p class="headline">Ghostwriter | Personal Brand Builder | Copywriter | Brand &amp; Content Strategist</p>
+      <p class="contact">
+        Trivandrum, Kerala &middot;
+        <a href="tel:+918075837653">+91 80758 37653</a> &middot;
+        <a href="mailto:rahulpnair12@gmail.com">rahulpnair12@gmail.com</a><br>
+        <a href="https://www.linkedin.com/in/rahulpradeep22/">linkedin.com/in/rahulpradeep22</a> &middot;
+        <a href="https://x.com/thebrandxguy">x.com/thebrandxguy</a> &middot;
+        <a href="https://rahul-8137.github.io/rahul-p-nair-portfolio/">rahul-8137.github.io/rahul-p-nair-portfolio</a>
+      </p>
     </header>
 
     <section>
       <h2>Summary</h2>
-      <p>Content Strategist and copywriter with 2+ years of experience across social media, brand, education, healthcare and B2B content, combining content strategy, scriptwriting, research and organic growth to build audiences and generate leads. Grew an X account to 3,000+ followers and 25,000+ monthly impressions, generated 100+ qualified leads through organic content, and delivered content and brand strategy for independent clients including Hermanos Burgers USA, HiKitty, Marine World, Aquaguard, Lakza, Al Telal, Ekaa Design Collective, Dhathri Ayurveda Hospital, Akam and many more.</p>
+      <p>Ghostwriter, Personal Brand Builder, Copywriter, and Brand &amp; Content Strategist with 2+ years of experience building personal brands and inbound content systems for founders, agency owners, coaches, consultants, and consumer brands worldwide. Revived a dead X account to 3,000+ followers and 25,000+ monthly views, generated 100+ inbound leads, and contributed to 300,000+ views and 2,000+ subscribers across client channels.</p>
     </section>
 
     <section>
       <h2>Work Experience</h2>
+
       <article class="job">
         <div class="job-head">
-          <h3>Independent Content Consulting</h3>
-          <span>JAN &ndash; SEP 2026</span>
+          <h3>Independent Brand &amp; Content Strategist | Consulting Works</h3>
+          <span>January 2026 &ndash; September 2026</span>
         </div>
         <ul>
-          <li>Wrote 30+ Instagram reel scripts for Akam, a mental health platform.</li>
-          <li>Wrote 20+ reel scripts and a 1,300-word blog for Dhathri Ayurveda Hospital.</li>
-          <li>Developed brand &amp; content strategy and wrote copies for major brands like Marine World, Dhathri, Aquaguard and many more listed in summary.</li>
-          <li>Delivered a brand audit and content strategy for Ekaa Design Collective, a Trivandrum-based interior design studio.</li>
-          <li>More clients include: Juan Co, Global Service Solutions, Evergreen Power Solutions, Arcadea Builders and Interiors, and Mattancherry Kitchen.</li>
+          <li>Devised brand and content strategy, creative direction, scripts, ad copy, blogs, and taglines across 10+ brands in India, the UAE, the GCC, the USA, and the UK.</li>
+          <li>Wrote 30+ Malayalam Instagram Reel scripts and a podcast concept for Akam (mental health), turning sensitive audience doubts into relatable short-form videos.</li>
+          <li>Wrote 20+ reel scripts and a 1,300-word patient-guide blog for Dhathri Ayurveda Hospital to educate first-time visitors before booking.</li>
+          <li>Delivered a LinkedIn growth audit and B2B positioning plan for Ekaa Design Collective, plus content and brand strategy for Marine World (India&rsquo;s largest public aquarium), Aquaguard UAE, Hermanos Burgers (USA &amp; UAE), HiKitty UK, Lakza, Al Telal, and Mattancherry Kitchen.</li>
         </ul>
       </article>
 
       <article class="job">
         <div class="job-head">
           <h3>Content Writer | THiNC Institute of Design</h3>
-          <span>FEB &ndash; AUG 2025</span>
+          <span>February 2025 &ndash; August 2025</span>
         </div>
         <ul>
-          <li>Published 30+ social posts and wrote 15+ video scripts a month for prospective design students and parents, researching their most common questions and using storytelling and real career-path examples to translate complex design topics into clear, non-technical content.</li>
-          <li>Maintained one consistent, on-brand voice across 50+ pieces of content each month, spanning social posts and video scripts, in line with THiNC&rsquo;s brand tone and messaging guidelines.</li>
+          <li>Wrote 30+ social media posts and 15+ YouTube video scripts per month (50+ monthly content pieces) for students and parents navigating NIFT, NID, UCEED, JEE2, and NATA exams.</li>
+          <li>Mapped high-intent buyer objections around exams, fees, scholarships, and career pay, translating complex topics into clear scripts that drove up to 24,000+ views on public YouTube explainers.</li>
         </ul>
       </article>
 
       <article class="job">
         <div class="job-head">
-          <h3>Content Strategist &amp; Writer | Exceedios</h3>
-          <span>APR &ndash; NOV 2024</span>
+          <h3>Content Strategist &amp; Ghostwriter | Exceedios</h3>
+          <span>April 2024 &ndash; November 2024</span>
         </div>
         <ul>
-          <li>Revived an inactive X account to 3,000+ followers within six months through content and audience-growth strategies.</li>
-          <li>Increased monthly thread impressions from approximately 200 to 25,000+.</li>
-          <li>Created threads generating 100K+ views and contributing to 100+ qualified leads.</li>
-          <li>Developed organic content funnels that generated 12&ndash;15 qualified leads per month.</li>
-          <li>Contributed to scripting a 12-hour YouTube video that generated 38K+ views and 1.8K new subscribers.</li>
+          <li>Revived a dead X (Twitter) account for a Google Ads agency from ~200 to 25,000+ monthly views and 3,000+ followers in 6 months with zero paid ad spend.</li>
+          <li>Wrote SEO and Google Ads threads reaching 100,000+ views and standalone lead-magnet posts generating 63,000+ views, 520+ comments, and 12&ndash;15 qualified buyer leads per month (100+ total).</li>
+          <li>Ran daily targeted reply outreach under larger industry accounts, bringing ~100 organic followers per month.</li>
+          <li>Co-scripted a 12-hour YouTube Google Ads course linked from a pinned X funnel, generating 38,000+ views (44,000+ total) and 2,000+ subscribers from a single video.</li>
         </ul>
       </article>
     </section>
 
-    <section>
-      <h2>Education</h2>
-      <div class="edu"><strong>Chinmaya Vidyalaya &mdash; Class XII</strong><span>2020 &ndash; 2022</span></div>
-      <div class="edu"><strong>Navajeevan Bethany Vidyalaya &mdash; Class X | 90%</strong><span>2018 &ndash; 2020</span></div>
-    </section>
-
     <section class="skills">
       <h2>Core Skills</h2>
-      <p><strong>Content Strategy:</strong> Content Planning, Content Strategy, Brand Strategy, Content Marketing</p>
-      <p><strong>Content &amp; Copywriting:</strong> Copywriting, Long-form Content, Social Media Content, Scriptwriting, Newsletters, Email Copy</p>
-      <p><strong>Audience &amp; Growth:</strong> Audience Building, Organic Growth, Organic Lead Generation, Content Funnels, Lead Magnets</p>
-      <p><strong>Research &amp; Communication:</strong> Content Research, Audience Research, Storytelling, Simplifying Complex Topics</p>
+      <p><strong>Strategy &amp; Branding:</strong> Brand Strategy, Content Strategy, Personal Brand Building, Creative Direction, Brand Positioning, Brand Audits, Content Planning</p>
+      <p><strong>Writing &amp; Ghostwriting:</strong> X (Twitter) Ghostwriting, Direct Response Copywriting, Short-Form Video Scripting (Reels), YouTube Scriptwriting, Long-Form Blogs, Ad Copy, Taglines</p>
+      <p><strong>Growth &amp; Lead Generation:</strong> Inbound Lead Generation, Organic Growth, Content Funnels, Lead Magnets, Audience Research, Outbound X Engagement</p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu-row"><strong>Chinmaya Vidyalaya | Class XII</strong><span>2020 &ndash; 2022</span></div>
+      <div class="edu-row"><strong>Navajeevan Bethany Vidyalaya | Class X (90%)</strong><span>2018 &ndash; 2020</span></div>
     </section>
   </main>
 </body>
