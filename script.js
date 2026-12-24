@@ -219,15 +219,12 @@ function openReel(code) {
   modalPrev.hidden = false;
   modalNext.hidden = false;
   modalBody.innerHTML = `
-    <div class="reel-modal-grid">
+    <div class="reel-modal-grid" style="align-items:center">
       <a class="modal-poster" href="${r.url}" target="_blank" rel="noopener noreferrer" aria-label="Watch on Instagram">
-        <img src="${r.thumb}" alt="${r.title}">
+        <img src="${r.thumb}" alt="${r.brand}">
       </a>
       <div class="modal-content">
-        <h2 id="modal-title">${r.title}</h2>
-        <p class="modal-meta">${r.meta}</p>
-        <p class="modal-note">${r.note}</p>
-        <blockquote class="modal-caption">${r.caption}</blockquote>
+        <h2 id="modal-title">${r.brand}</h2>
         <div class="modal-actions">
           <a class="btn btn-gold btn-sm" href="${r.url}" target="_blank" rel="noopener noreferrer">Watch on Instagram &nearr;</a>
         </div>
