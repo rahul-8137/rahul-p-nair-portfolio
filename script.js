@@ -223,6 +223,7 @@ function openReel(code) {
   `;
   if (!modal.open) modal.showModal();
   modalBody.scrollTop = 0;
+  trackEvent('reel_opened', { brand: r.brand, code });
 }
 
 document.querySelectorAll('[data-reel]').forEach((btn) => {
@@ -242,6 +243,7 @@ document.getElementById('open-brands').addEventListener('click', () => {
   `;
   modal.showModal();
   modalBody.scrollTop = 0;
+  trackEvent('brands_modal_opened');
 });
 
 document.querySelectorAll('[data-zoom]').forEach((btn) => {
@@ -253,6 +255,7 @@ document.querySelectorAll('[data-zoom]').forEach((btn) => {
     modalBody.innerHTML = `<img class="zoom-img" src="${btn.dataset.zoom}" alt="${btn.dataset.caption || 'Review screenshot'}">`;
     modal.showModal();
     modalBody.scrollTop = 0;
+    trackEvent('review_zoomed', { caption: btn.dataset.caption || '' });
   });
 });
 
@@ -267,6 +270,23 @@ modalNext.addEventListener('click', () => {
 modalClose.addEventListener('click', () => modal.close());
 modal.addEventListener('click', (e) => {
   if (e.target === modal) modal.close();
+});
+
+// PostHog helper (safe if blocked by ad blockers)
+function trackEvent(name, props) {
+  if (window.posthog && typeof window.posthog.capture === 'function') {
+    window.posthog.capture(name, props || {});
+  }
+}
+
+document.querySelectorAll('a[href*="wa.me/"]').forEach((a) => {
+  a.addEventListener('click', () => trackEvent('whatsapp_clicked', { text: a.textContent.trim() }));
+});
+document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+  a.addEventListener('click', () => trackEvent('call_clicked', { text: a.textContent.trim() }));
+});
+document.querySelectorAll('.sample-row').forEach((a) => {
+  a.addEventListener('click', () => trackEvent('writing_sample_clicked', { title: a.querySelector('h3')?.textContent.trim() || '' }));
 });
 
 const briefForm = document.getElementById('brief-form');
@@ -292,6 +312,8 @@ briefForm.addEventListener('submit', (e) => {
   const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/i.test(ua);
   const mailtoUrl = `mailto:${to}?subject=${encSub}&body=${encBody}`;
+  const services = Array.from(briefForm.querySelectorAll('input[name="service"]:checked')).map((el) => el.value);
+  trackEvent('email_form_submitted', { services, platform: isIOS ? 'ios' : isAndroid ? 'android' : 'desktop' });
 
   if (isIOS) {
     // Open native Gmail app compose directly so To, Subject, and Body stay pre-filled
