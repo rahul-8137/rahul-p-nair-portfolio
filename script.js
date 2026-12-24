@@ -42,7 +42,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 updateScroll();
 
-// Real Brand Logos (all 24 client logos)
+// Real Brand Logos (all 23 client logos)
 const BRANDS = [
   { name: 'Aquaguard', img: './assets/brands/aquaguard.webp', bg: 'bg-white' },
   { name: 'Dhathri Ayurveda', img: './assets/brands/dhathri.webp', bg: 'bg-white' },
@@ -66,7 +66,6 @@ const BRANDS = [
   { name: 'Arcadea Builders', img: './assets/brands/arcadea.jpg', bg: 'bg-white' },
   { name: 'Juan Co', img: './assets/brands/juanco.png', bg: 'bg-white' },
   { name: 'Mattancherry Kitchen', img: './assets/brands/mattancherry-kitchen.png', bg: 'bg-white' },
-  { name: 'Intellectra Tech', img: './assets/brands/intellectra-tech.jpg', bg: 'bg-intellectra' },
   { name: 'Work & Connect TVM', img: './assets/brands/work-connect-tvm.jpg', bg: 'bg-workconnect' }
 ];
 
@@ -77,7 +76,7 @@ function brandTileHtml(b) {
   return `<div class="logo-box logo-text-tile" title="${b.name}">${b.name}</div>`;
 }
 
-// Fill homepage scrolling logo marquee with all 24 real logos (duplicated for seamless loop; duplicate hidden in reduced-motion)
+// Fill homepage scrolling logo marquee with all 23 real logos (duplicated for seamless loop; duplicate hidden in reduced-motion)
 const logoTrack = document.getElementById('brand-marquee-track');
 if (logoTrack) {
   const realLogos = BRANDS.filter((b) => b.img);
@@ -88,7 +87,7 @@ if (logoTrack) {
 // Reels data
 const REEL_ORDER = [
   'DePWMUpO_wt', 'DgsK0cCpAB5', 'DeziujJzwjq', 'DfCU_M0k5uQ', 'DfKUoldgVk3',
-  'De9fLg_PfLe', 'DgADwrlTaUa', 'DdbPwcVsrnJ', 'DgACPIyTqxR', 'De_yTtCBB9D'
+  'De9fLg_PfLe', 'DgADwrlTaUa', 'DgACPIyTqxR', 'De_yTtCBB9D'
 ];
 
 const REELS = {
@@ -154,15 +153,6 @@ const REELS = {
     url: 'https://www.instagram.com/reel/DgADwrlTaUa/',
     note: 'A short Malayalam video talking to local families about visiting the aquarium.',
     caption: 'കടലിനടിയിലെ അത്ഭുതങ്ങൾ ഇനി നേരിൽ കാണാം! 🐠🌊\n📍 Chavakad, Thrissur, India'
-  },
-  DdbPwcVsrnJ: {
-    brand: 'Intellectra Tech',
-    meta: '@intellectra_tech · Sep 2026 · 95 likes',
-    title: 'We’re hiring a Performance Marketer',
-    thumb: './assets/reels/DdbPwcVsrnJ.jpg',
-    url: 'https://www.instagram.com/p/DdbPwcVsrnJ',
-    note: 'A quick talking-to-camera video instead of a boring job poster.',
-    caption: 'We’re Hiring: Performance Marketer!\n\nAre you into digital ads, testing campaigns, and real results? Come join our team.'
   },
   DgACPIyTqxR: {
     brand: 'Marine World',
@@ -241,7 +231,7 @@ document.querySelectorAll('[data-reel]').forEach((btn) => {
 
 document.getElementById('open-brands').addEventListener('click', () => {
   currentIdx = -1;
-  modalKicker.textContent = 'All 24 brands';
+  modalKicker.textContent = 'All 23 brands';
   modalPrev.hidden = true;
   modalNext.hidden = true;
   modalBody.innerHTML = `
