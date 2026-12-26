@@ -56,6 +56,7 @@
     button { background: none; border: 0; padding: 0; cursor: pointer; }
     svg { width: 1.1em; height: 1.1em; flex: none; display: block; }
     .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    [hidden] { display: none !important; }
     ::selection { background: var(--gold); color: #0B0A09; }
     :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
@@ -384,12 +385,40 @@
       display: grid;
       gap: 20px;
     }
+    .submit-view { display: grid; gap: 20px; }
     .submit-card h2 {
       font-size: clamp(1.5rem, 2.6vw, 2rem);
       font-weight: 500;
       letter-spacing: -0.03em;
     }
     .submit-card p { font-size: 0.94rem; color: var(--ink-soft); }
+    .submit-btn {
+      min-height: 52px;
+      padding: 0 32px;
+      font-size: 0.96rem;
+    }
+    .submit-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+    .submit-note { font-size: 0.8rem; color: var(--muted); }
+    .success-state {
+      text-align: center;
+      padding: 20px 8px;
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+    }
+    .success-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #0B0A09;
+      display: grid;
+      place-items: center;
+    }
+    .success-badge svg { width: 26px; height: 26px; }
+    .success-state h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+    .success-state p { max-width: 44ch; color: var(--ink-soft); }
+    .success-actions { margin-top: 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .summary-preview {
       padding: 16px 18px;
       border-radius: 12px;
@@ -612,23 +641,32 @@
 
       <!-- SEND / SUMMARY -->
       <section class="submit-card" id="send-section" aria-labelledby="send-title">
-        <div>
-          <span class="eyebrow">Ready to send</span>
-          <h2 id="send-title" style="margin-top:8px">Send your <em>Voice Profile</em></h2>
-          <p style="margin-top:6px">Pick WhatsApp or Email below. Your answers fill in automatically so you just hit send.</p>
+        <div class="submit-view" id="submit-view">
+          <div>
+            <span class="eyebrow">Ready to send</span>
+            <h2 id="send-title" style="margin-top:8px">Submit your <em>Voice Profile</em></h2>
+            <p style="margin-top:6px">Double-check your answers below and hit submit. Takes one click.</p>
+          </div>
+
+          <pre class="summary-preview" id="summary-preview"></pre>
+
+          <div class="action-row">
+            <button type="submit" class="btn btn-gold submit-btn" id="submit-btn">Submit Voice Profile &rarr;</button>
+            <button type="button" class="reset-link" id="reset-form">Clear answers</button>
+          </div>
+
+          <p class="status-msg" id="form-status" role="status" aria-live="polite"></p>
         </div>
 
-        <pre class="summary-preview" id="summary-preview"></pre>
-
-        <div class="action-row">
-          <button type="button" class="btn btn-wa" id="send-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button>
-          <button type="button" class="btn btn-gold" id="send-email"><svg aria-hidden="true"><use href="#i-mail"/></svg>Send via Email</button>
-          <button type="button" class="btn btn-line" id="copy-summary"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy Summary</span></button>
-          <button type="button" class="btn btn-line" id="print-pdf"><svg aria-hidden="true"><use href="#i-print"/></svg>Save PDF</button>
-          <button type="button" class="reset-link" id="reset-form">Clear answers</button>
+        <div class="success-state" id="success-view" hidden>
+          <div class="success-badge" aria-hidden="true"><svg><use href="#i-check"/></svg></div>
+          <h2>Voice Profile <em>submitted</em></h2>
+          <p id="success-msg">Thanks! I&rsquo;ve got your answers and will use them to match your voice.</p>
+          <div class="success-actions">
+            <button type="button" class="btn btn-line btn-sm" id="print-pdf"><svg aria-hidden="true"><use href="#i-print"/></svg>Save PDF Copy</button>
+            <button type="button" class="btn btn-line btn-sm" id="start-new">Submit Another</button>
+          </div>
         </div>
-
-        <p class="status-msg" id="form-status" role="status" aria-live="polite"></p>
       </section>
     </form>
   </main>
@@ -640,7 +678,7 @@
   <div class="dock" aria-label="Form progress">
     <div class="container dock-inner">
       <div class="dock-stat"><strong id="dock-traits">0</strong> traits ticked &middot; <strong id="dock-cats">0/6</strong> categories</div>
-      <a class="btn btn-gold btn-sm" href="#send-section">Review &amp; Send &darr;</a>
+      <a class="btn btn-gold btn-sm" href="#send-section">Review &amp; Submit &darr;</a>
     </div>
   </div>
 
@@ -729,6 +767,8 @@
 
     const ALL_TRAITS = CATEGORIES.flatMap((c) => c.traits.map((t) => t.label));
     const STORAGE_KEY = 'rahul_voice_profile_v1';
+    // Paste your Formspree endpoint URL here (e.g. 'https://formspree.io/f/xxxxxxxx')
+    const FORM_ENDPOINT = '';
 
     const state = {
       name: '',
@@ -964,90 +1004,81 @@
       return true;
     }
 
-    // Copy helper
-    async function copyText(str) {
-      try {
-        await navigator.clipboard.writeText(str);
-      } catch {
-        const t = document.createElement('textarea');
-        t.value = str;
-        t.style.position = 'fixed';
-        t.style.opacity = '0';
-        document.body.appendChild(t);
-        t.select();
-        document.execCommand('copy');
-        t.remove();
-      }
+    const elForm = document.getElementById('voice-form');
+    const elSubmitView = document.getElementById('submit-view');
+    const elSuccessView = document.getElementById('success-view');
+    const elSuccessMsg = document.getElementById('success-msg');
+    const elSubmitBtn = document.getElementById('submit-btn');
+
+    function buildPayload() {
+      const data = {
+        _subject: `New Voice Profile - ${state.name.trim()}`,
+        client_name: state.name.trim(),
+        brand_or_handle: state.brand.trim() || '-',
+        contact: state.contact.trim() || '-'
+      };
+      CATEGORIES.forEach((c) => {
+        const picks = Array.isArray(state.selected[c.id]) ? state.selected[c.id] : [];
+        const key = c.title.replace(/^\d+\.\s*/, '').toLowerCase();
+        data[key] = picks.length ? picks.join(', ') : '(none ticked)';
+      });
+      const topParts = [...state.top3];
+      if (state.topCustom.trim()) topParts.push(state.topCustom.trim());
+      const neverParts = [...state.never3];
+      if (state.neverCustom.trim()) neverParts.push(state.neverCustom.trim());
+      data.top_3_most_like_me = topParts.length ? topParts.join(', ') : '-';
+      data.traits_to_avoid = neverParts.length ? neverParts.join(', ') : '-';
+      data.stay_off_public_posts = state.stayPrivate.trim() || '-';
+      data.topics_off_limits = state.offLimits.trim() || '-';
+      data.full_summary = buildReport();
+      return data;
     }
 
-    document.getElementById('send-wa').addEventListener('click', () => {
+    elForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
       if (!checkReady()) return;
-      const report = buildReport();
-      trackEvent('voice_profile_submitted', { channel: 'whatsapp', total_selected: getAllTicked().length });
-      const url = `https://wa.me/918075837653?text=${encodeURIComponent(report)}`;
-      const win = window.open(url, '_blank', 'noopener,noreferrer');
-      if (!win) window.location.href = url;
-      elStatus.textContent = 'Opening WhatsApp with your Voice Profile ready.';
-    });
 
-    document.getElementById('send-email').addEventListener('click', () => {
-      if (!checkReady()) return;
-      const to = 'rahulpnair12@gmail.com';
-      const subject = `Voice Profile - ${state.name.trim()}`;
-      const body = buildReport();
-      const encTo = encodeURIComponent(to);
-      const encSub = encodeURIComponent(subject);
-      const encBody = encodeURIComponent(body);
-      const ua = navigator.userAgent || '';
-      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const isAndroid = /Android/i.test(ua);
-      const mailtoUrl = `mailto:${to}?subject=${encSub}&body=${encBody}`;
-
-      trackEvent('voice_profile_submitted', {
-        channel: isIOS ? 'gmail_ios' : isAndroid ? 'gmail_android' : 'gmail_web',
-        total_selected: getAllTicked().length
-      });
-
-      if (isIOS) {
-        let leftPage = false;
-        const onLeave = () => { leftPage = true; };
-        const onVis = () => { if (document.hidden) leftPage = true; };
-        window.addEventListener('pagehide', onLeave, { once: true });
-        document.addEventListener('visibilitychange', onVis);
-        window.location.href = `googlegmail:///co?to=${encTo}&subject=${encSub}&body=${encBody}`;
-        elStatus.textContent = 'Opening Gmail with your Voice Profile ready.';
-        setTimeout(() => {
-          document.removeEventListener('visibilitychange', onVis);
-          window.removeEventListener('pagehide', onLeave);
-          if (!leftPage && !document.hidden) window.location.href = mailtoUrl;
-        }, 1200);
+      if (!FORM_ENDPOINT) {
+        elStatus.textContent = 'Form portal isn’t connected yet. Paste your Formspree URL to activate instant submit.';
         return;
       }
 
-      if (isAndroid) {
-        const androidGmail = `intent:${to}?subject=${encSub}&body=${encBody}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(mailtoUrl)};end`;
-        window.location.href = androidGmail;
-        elStatus.textContent = 'Opening Gmail with your Voice Profile ready.';
-        return;
+      elSubmitBtn.disabled = true;
+      elSubmitBtn.textContent = 'Submitting...';
+      elStatus.textContent = '';
+
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(buildPayload())
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        trackEvent('voice_profile_submitted', {
+          channel: 'form_portal',
+          total_selected: getAllTicked().length,
+          top_three: state.top3,
+          never_traits: state.never3
+        });
+
+        elSuccessMsg.textContent = `Thanks, ${state.name.trim()}. I’ve received your Voice Profile and will use it to match your voice.`;
+        elSubmitView.hidden = true;
+        elSuccessView.hidden = false;
+        elProgress.style.width = '100%';
+        document.getElementById('send-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        elStatus.textContent = 'Something went wrong while submitting. Please try again in a moment.';
+      } finally {
+        elSubmitBtn.disabled = false;
+        elSubmitBtn.innerHTML = 'Submit Voice Profile &rarr;';
       }
-
-      const gmailWeb = `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSub}&body=${encBody}`;
-      const win = window.open(gmailWeb, '_blank', 'noopener,noreferrer');
-      if (!win) window.location.href = gmailWeb;
-      elStatus.textContent = 'Opening Gmail with your Voice Profile ready.';
-    });
-
-    const copyBtn = document.getElementById('copy-summary');
-    copyBtn.addEventListener('click', async () => {
-      await copyText(buildReport());
-      trackEvent('voice_profile_copied', { total_selected: getAllTicked().length });
-      const label = copyBtn.querySelector('span');
-      label.textContent = 'Copied!';
-      elStatus.textContent = 'Summary copied. Paste it anywhere you like.';
-      setTimeout(() => {
-        label.textContent = 'Copy Summary';
-        elStatus.textContent = '';
-      }, 2200);
     });
 
     document.getElementById('print-pdf').addEventListener('click', () => {
@@ -1055,8 +1086,7 @@
       window.print();
     });
 
-    document.getElementById('reset-form').addEventListener('click', () => {
-      if (!confirm('Clear all your answers and start over?')) return;
+    function clearFormState() {
       state.name = '';
       state.brand = '';
       state.contact = '';
@@ -1077,6 +1107,19 @@
       checkboxes.forEach((cb) => { cb.checked = false; });
       saveState();
       renderAll();
+    }
+
+    document.getElementById('start-new').addEventListener('click', () => {
+      clearFormState();
+      elSuccessView.hidden = true;
+      elSubmitView.hidden = false;
+      elStatus.textContent = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('reset-form').addEventListener('click', () => {
+      if (!confirm('Clear all your answers and start over?')) return;
+      clearFormState();
       elStatus.textContent = 'Answers cleared.';
     });
 
