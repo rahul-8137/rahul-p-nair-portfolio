@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0A09">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Voice Profile — Client Onboarding | Rahul P Nair</title>
+  <meta name="description" content="Private ghostwriting onboarding form to capture your natural writing voice.">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Voice Profile - Client Onboarding | Rahul P Nair">
+  <meta property="og:description" content="A quick 3-minute form to capture how you naturally talk and write.">
+  <style>
+    :root {
+      --bg: #0B0A09;
+      --bg-alt: #100F0D;
+      --card: #151310;
+      --card-hover: #1C1915;
+      --ink: #F2EDE4;
+      --ink-soft: #CFC8BC;
+      --muted: #9C9486;
+      --line: rgba(242, 237, 228, 0.1);
+      --line-strong: rgba(242, 237, 228, 0.22);
+      --gold: #C9AD7E;
+      --gold-soft: rgba(201, 173, 126, 0.11);
+      --gold-line: rgba(201, 173, 126, 0.42);
+      --danger: #D98A7C;
+      --danger-soft: rgba(217, 138, 124, 0.1);
+      --danger-line: rgba(217, 138, 124, 0.45);
+      --wa: #25D366;
+      --display: 'Bricolage Grotesque', 'Inter', system-ui, -apple-system, sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 var(--display);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      padding-bottom: 104px;
+    }
+
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    svg { width: 1.1em; height: 1.1em; flex: none; display: block; }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    ::selection { background: var(--gold); color: #0B0A09; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .container { width: min(100% - 2 * clamp(18px, 4.5vw, 48px), 920px); margin-inline: auto; }
+    em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: -0.01em; }
+    .eyebrow {
+      display: inline-block;
+      font: 500 0.68rem/1 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 10, 9, 0.9);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    .brand-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .header-meta {
+      font: 500 0.68rem/1 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .progress-rail { height: 2px; background: rgba(242, 237, 228, 0.05); }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      transition: width 0.35s var(--ease);
+    }
+
+    /* Hero / Instructions */
+    .hero {
+      padding-block: clamp(40px, 6vw, 68px) clamp(28px, 4vw, 40px);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero h1 {
+      margin-top: 12px;
+      font-size: clamp(2.4rem, 5.2vw, 3.9rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+    .hero h1 em { font-size: 1.1em; }
+    .intro-stack {
+      margin-top: 20px;
+      max-width: 60ch;
+      display: grid;
+      gap: 10px;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1.62;
+    }
+    .pro-tip {
+      margin-top: 22px;
+      max-width: 68ch;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(201, 173, 126, 0.08) 0%, rgba(21, 19, 16, 1) 100%);
+      border: 1px solid rgba(201, 173, 126, 0.28);
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.58;
+    }
+    .pro-tip strong {
+      font: 500 0.68rem/1 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-right: 8px;
+    }
+
+    /* Client Info */
+    .block {
+      padding-block: clamp(32px, 4.5vw, 46px);
+      border-bottom: 1px solid var(--line);
+    }
+    .block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .block-num {
+      font: 500 0.7rem/1 var(--mono);
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .block-head h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .block-count {
+      font: 500 0.72rem/1 var(--mono);
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-alt);
+      white-space: nowrap;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .block-count.has-picks {
+      border-color: var(--gold-line);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field { display: grid; gap: 7px; font-size: 0.84rem; color: var(--ink-soft); }
+    .field small { color: var(--muted); font-weight: 400; }
+    .field input, .field textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: #110F0D;
+      color: var(--ink);
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--gold);
+      background: #151310;
+      outline: none;
+    }
+    .field textarea { resize: vertical; min-height: 82px; }
+
+    /* Trait Cards Grid */
+    .trait-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .trait-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      min-height: 58px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s var(--ease);
+    }
+    .trait-card:hover {
+      border-color: var(--line-strong);
+      background: var(--card-hover);
+      transform: translateY(-1px);
+    }
+    .trait-card input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+    .trait-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex: none;
+      border-radius: 6px;
+      border: 1.5px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      color: transparent;
+      background: #0F0E0C;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .trait-check svg { width: 12px; height: 12px; }
+    .trait-text { display: flex; flex-direction: column; gap: 2px; }
+    .trait-text strong {
+      font-size: 0.96rem;
+      font-weight: 560;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .trait-text span {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .trait-card:has(input:checked) {
+      border-color: var(--gold-line);
+      background: linear-gradient(180deg, rgba(201, 173, 126, 0.12) 0%, rgba(21, 19, 16, 1) 100%);
+    }
+    .trait-card:has(input:checked) .trait-check {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0B0A09;
+    }
+    .trait-card:has(input:checked) .trait-text strong { color: var(--gold); }
+    .trait-card:has(input:checked) .trait-text span { color: var(--ink-soft); }
+    .trait-card:has(input:focus-visible) {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Narrow It Down */
+    .narrow-stack { display: grid; gap: 26px; }
+    .narrow-group {
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 14px;
+    }
+    .narrow-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .narrow-top label, .narrow-top h3 {
+      font-size: 1.06rem;
+      font-weight: 560;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .pick-counter {
+      font: 500 0.7rem/1 var(--mono);
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .chip-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-empty {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .pick-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #0F0E0C;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .pick-chip:hover { border-color: var(--gold-line); color: var(--ink); }
+    .pick-chip.is-top {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0B0A09;
+      font-weight: 600;
+    }
+    .pick-chip.is-never {
+      background: var(--danger-soft);
+      border-color: var(--danger-line);
+      color: var(--danger);
+      text-decoration: line-through;
+    }
+    .pick-chip:disabled { opacity: 0.36; cursor: not-allowed; }
+    .narrow-group textarea, .narrow-group input[type="text"] {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: #0E0D0B;
+      color: var(--ink);
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      resize: vertical;
+    }
+    .narrow-group textarea:focus, .narrow-group input[type="text"]:focus {
+      border-color: var(--gold);
+      outline: none;
+    }
+    .narrow-hint { font-size: 0.8rem; color: var(--muted); margin-top: -6px; }
+
+    /* Submit Card */
+    .submit-card {
+      margin-top: 34px;
+      padding: clamp(24px, 3.5vw, 34px);
+      border-radius: 18px;
+      border: 1px solid var(--gold-line);
+      background: linear-gradient(180deg, rgba(201, 173, 126, 0.08) 0%, rgba(21, 19, 16, 1) 46%);
+      display: grid;
+      gap: 20px;
+    }
+    .submit-card h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .submit-card p { font-size: 0.94rem; color: var(--ink-soft); }
+    .summary-preview {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #0D0C0B;
+      border: 1px solid var(--line);
+      font: 400 0.82rem/1.6 var(--mono);
+      color: var(--ink-soft);
+      white-space: pre-wrap;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 560;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease), background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: scale(0.98); }
+    .btn-wa { background: rgba(37, 211, 102, 0.16); border-color: rgba(37, 211, 102, 0.5); color: #7EEBA6; }
+    .btn-wa:hover { background: #25D366; border-color: #25D366; color: #071A0E; }
+    .btn-gold { background: var(--gold); color: #0B0A09; font-weight: 620; }
+    .btn-gold:hover { background: #DAC297; }
+    .btn-line { border-color: var(--line-strong); color: var(--ink); background: transparent; }
+    .btn-line:hover { border-color: var(--gold); color: var(--gold); }
+    .status-msg { min-height: 1.3em; font-size: 0.86rem; color: var(--gold); }
+    .reset-link {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line-strong);
+      margin-left: auto;
+    }
+    .reset-link:hover { color: var(--danger); border-color: var(--danger); }
+
+    /* Sticky Bottom Counter Bar */
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(14, 13, 11, 0.92);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line);
+      padding: 12px 0;
+    }
+    .dock-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .dock-stat {
+      font: 500 0.78rem/1.3 var(--mono);
+      color: var(--ink-soft);
+    }
+    .dock-stat strong { color: var(--gold); }
+    .btn-sm { min-height: 38px; padding: 0 18px; font-size: 0.84rem; }
+
+    /* Footer */
+    .footer {
+      padding: 28px 0 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .info-grid, .trait-grid { grid-template-columns: 1fr; }
+      .header-meta { display: none; }
+      .narrow-group { padding: 18px 16px; }
+      .action-row .btn { width: 100%; }
+      .reset-link { margin-left: 0; margin-top: 4px; }
+      .dock-inner { flex-wrap: nowrap; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; color: #111; padding-bottom: 0; font-size: 11pt; }
+      .topbar, .dock, .action-row, .status-msg, .reset-link, .chip-pool, .narrow-hint { display: none !important; }
+      .hero, .block { padding-block: 14px; border-color: #ddd; }
+      .pro-tip, .narrow-group, .submit-card, .trait-card { background: #fff !important; border-color: #ccc !important; color: #111 !important; }
+      .trait-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .trait-card { min-height: auto; padding: 6px 10px; break-inside: avoid; }
+      .trait-card:not(:has(input:checked)) { opacity: 0.45; }
+      .trait-card:has(input:checked) .trait-check { background: #111; border-color: #111; color: #fff; }
+      .trait-card:has(input:checked) .trait-text strong, .eyebrow, .block-num, em { color: #111 !important; }
+      .trait-text span, .intro-stack, .summary-preview, .footer { color: #333 !important; }
+      .summary-preview { background: #f8f8f8; max-height: none; overflow: visible; border-color: #ccc; }
+      .field input, .field textarea, .narrow-group input, .narrow-group textarea { background: #fff; color: #111; border-color: #bbb; }
+      .submit-card { break-inside: avoid; }
+    }
+  </style>
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="af cf hf df pf mf init ev iv Vf Qf ov Dh tv lv Xf zf capture Ju getExtension nv rs Kf Yf calculateEventProperties pv gv register register_once register_for_session unregister unregister_for_session bv Uf yv getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Wf Jf identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset wv shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted markUserActivity captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty fv hv createPersonProfile setInternalOrTestUser vv xf kf opt_in_capturing opt_out_capturing Sf has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Sv av debug Lh xt getPageViewId captureTraceFeedback captureTraceMetric jf".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_A8ngEpLv3jnsQZHJMAhgSyQiUL656zrFSAJmAfWGs69g', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-08-30',
+        person_profiles: 'identified_only',
+    })
+  </script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.3 0-.5.1-.6l.4-.4c.1-.1.2-.3.2-.4s0-.3 0-.4-.5-1.3-.7-1.7-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5s1.7 2.6 4.2 3.7c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2c.2-.5.2-1 .1-1.1s-.2-.2-.5-.3Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M6 17H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Rahul P Nair">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>RAHUL P NAIR</span>
+      </a>
+      <span class="header-meta">Ghostwriting Onboarding &middot; Voice Profile</span>
+    </div>
+    <div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Voice Profile Instructions</span>
+      <h1>Capture your <em>voice</em></h1>
+      <div class="intro-stack">
+        <p>Tick the options in each category that sound <strong>most like you</strong> when you talk or write naturally.</p>
+        <p>Pick what is actually true rather than what sounds polite. Traits like blunt or sarcastic often make writing way more interesting.</p>
+      </div>
+      <div class="pro-tip">
+        <strong>Pro Tip</strong>Instead of ticking similar or complementary traits like ticking both <em>warm</em> and <em>empathetic</em> at the same time, tick traits that are distinct so your writing voice really stands out.
+      </div>
+    </section>
+
+    <form id="voice-form" novalidate>
+      <!-- CLIENT DETAILS -->
+      <section class="block" aria-labelledby="client-title">
+        <div class="block-head">
+          <div>
+            <span class="block-num">Step 0</span>
+            <h2 id="client-title">Your details</h2>
+          </div>
+        </div>
+        <div class="info-grid">
+          <label class="field">
+            <span>Full name</span>
+            <input type="text" id="client-name" placeholder="e.g. Kamil Kozar" required>
+          </label>
+          <label class="field">
+            <span>Handle or brand <small>(optional)</small></span>
+            <input type="text" id="client-brand" placeholder="e.g. @yourhandle">
+          </label>
+          <label class="field">
+            <span>Email or WhatsApp <small>(optional)</small></span>
+            <input type="text" id="client-contact" placeholder="Where should I follow up?">
+          </label>
+        </div>
+      </section>
+
+      <!-- CATEGORIES MOUNTED FROM EXACT PDF COPY -->
+      <div id="categories-root"></div>
+
+      <!-- NARROW IT DOWN -->
+      <section class="block" id="narrow-section" aria-labelledby="narrow-title">
+        <div class="block-head">
+          <div>
+            <span class="block-num">Final Step</span>
+            <h2 id="narrow-title">Narrow it down</h2>
+          </div>
+        </div>
+
+        <div class="narrow-stack">
+          <div class="narrow-group">
+            <div class="narrow-top">
+              <h3>Which 3 choices sound most like you?</h3>
+              <span class="pick-counter" id="top-count">0 / 3 picked</span>
+            </div>
+            <p class="narrow-hint">Tap up to 3 traits from the ones you ticked above, or write your own below.</p>
+            <div class="chip-pool" id="top-pool"></div>
+            <input type="text" id="top-custom" placeholder="Anything else to add here? (optional)">
+          </div>
+
+          <div class="narrow-group">
+            <div class="narrow-top">
+              <h3>Which 3 traits should your content never sound like?</h3>
+              <span class="pick-counter" id="never-count">0 / 3 picked</span>
+            </div>
+            <p class="narrow-hint">Tap up to 3 traits you want me to avoid, or write your own below.</p>
+            <div class="chip-pool" id="never-pool"></div>
+            <input type="text" id="never-custom" placeholder="Anything else your content should never sound like? (optional)">
+          </div>
+
+          <div class="narrow-group">
+            <label for="stay-private">Which parts of how you talk should stay off public posts?</label>
+            <textarea id="stay-private" placeholder="e.g. inside jokes, rough swearing, personal stories about family..."></textarea>
+          </div>
+
+          <div class="narrow-group">
+            <label for="off-limits">Which topics are off limits?</label>
+            <textarea id="off-limits" placeholder="e.g. politics, religion, client revenue numbers, specific competitors..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEND / SUMMARY -->
+      <section class="submit-card" id="send-section" aria-labelledby="send-title">
+        <div>
+          <span class="eyebrow">Ready to send</span>
+          <h2 id="send-title" style="margin-top:8px">Send your <em>Voice Profile</em></h2>
+          <p style="margin-top:6px">Pick WhatsApp or Email below. Your answers fill in automatically so you just hit send.</p>
+        </div>
+
+        <pre class="summary-preview" id="summary-preview"></pre>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-wa" id="send-wa"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+          <button type="button" class="btn btn-gold" id="send-email"><svg aria-hidden="true"><use href="#i-mail"/></svg>Send via Email</button>
+          <button type="button" class="btn btn-line" id="copy-summary"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy Summary</span></button>
+          <button type="button" class="btn btn-line" id="print-pdf"><svg aria-hidden="true"><use href="#i-print"/></svg>Save PDF</button>
+          <button type="button" class="reset-link" id="reset-form">Clear answers</button>
+        </div>
+
+        <p class="status-msg" id="form-status" role="status" aria-live="polite"></p>
+      </section>
+    </form>
+  </main>
+
+  <footer class="container footer">
+    RAHUL P NAIR &middot; Ghostwriter &amp; Personal Brand Builder &middot; Private Client Onboarding
+  </footer>
+
+  <div class="dock" aria-label="Form progress">
+    <div class="container dock-inner">
+      <div class="dock-stat"><strong id="dock-traits">0</strong> traits ticked &middot; <strong id="dock-cats">0/6</strong> categories</div>
+      <a class="btn btn-gold btn-sm" href="#send-section">Review &amp; Send &darr;</a>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      {
+        id: 'attitude',
+        title: '1. Attitude',
+        traits: [
+          { label: 'Warm', desc: "I'm easy to talk to" },
+          { label: 'Calm', desc: 'I stay steady when things get messy' },
+          { label: 'Earnest', desc: "I'm sincere and mean what I say" },
+          { label: 'Humble', desc: 'I avoid bragging' },
+          { label: 'Vulnerable', desc: 'I share my struggles and mistakes' },
+          { label: 'Guarded', desc: 'I keep my personal life private' },
+          { label: 'Detached', desc: 'I view things from a distance' }
+        ]
+      },
+      {
+        id: 'edge',
+        title: '2. Edge',
+        traits: [
+          { label: 'Blunt', desc: 'I say things without softening them' },
+          { label: 'Contrarian', desc: 'I push back on popular opinions' },
+          { label: 'Tough-love', desc: 'I call people out to help them improve' },
+          { label: 'Critical', desc: 'I spot flaws fast' },
+          { label: 'Provocative', desc: 'I say things to get a reaction' },
+          { label: 'Dismissive', desc: 'I brush off weak ideas quickly' },
+          { label: 'Open about wins', desc: "I'm comfortable sharing my results" }
+        ]
+      },
+      {
+        id: 'humour',
+        title: '3. Humour',
+        traits: [
+          { label: 'Dry', desc: 'I joke with a straight face' },
+          { label: 'Sarcastic', desc: 'I use irony or mockery to make a point' },
+          { label: 'Self-deprecating', desc: 'I make fun of myself' },
+          { label: 'Absurdist', desc: 'I make odd, unexpected jokes' },
+          { label: 'Cheeky', desc: "I'm playfully rude" },
+          { label: 'Satirical', desc: 'I exaggerate bad habits to mock them.' },
+          { label: 'I rarely joke', desc: '' }
+        ]
+      },
+      {
+        id: 'worldview',
+        title: '4. Worldview',
+        traits: [
+          { label: 'Optimistic', desc: 'I expect things to work out' },
+          { label: 'Skeptical', desc: 'I need proof first' },
+          { label: 'Idealistic', desc: 'I focus on how things should be' },
+          { label: 'Pragmatic', desc: 'I focus on what works' },
+          { label: 'Traditionalist', desc: 'I trust proven methods' },
+          { label: 'Purist', desc: 'I reject shortcuts' },
+          { label: 'Cynical', desc: "I doubt people's motives" }
+        ]
+      },
+      {
+        id: 'energy',
+        title: '5. Energy',
+        traits: [
+          { label: 'Fiery', desc: 'I get heated about topics I care about' },
+          { label: 'Intense', desc: 'I go all in' },
+          { label: 'Understated', desc: 'I never oversell' },
+          { label: 'Excitable', desc: 'I get hyped easily' },
+          { label: 'Dramatic', desc: 'I make small moments big' },
+          { label: 'Serious', desc: 'I stick to the matter at hand' },
+          { label: 'Breezy', desc: 'I keep things light' }
+        ]
+      },
+      {
+        id: 'delivery',
+        title: '6. Delivery',
+        traits: [
+          { label: 'Raw', desc: 'I share the messy truth' },
+          { label: 'Cautious', desc: 'I add caveats and avoid big promises' },
+          { label: 'Analytical', desc: 'I break things down step by step' },
+          { label: 'Insider', desc: "I talk like I'm sharing a secret" },
+          { label: 'Story-heavy', desc: 'I explain through stories' },
+          { label: 'Plain-spoken', desc: 'I use everyday language' },
+          { label: 'Bookish', desc: 'I bring in books and references' },
+          { label: 'Unfiltered language', desc: 'I swear or use rough words' }
+        ]
+      }
+    ];
+
+    const ALL_TRAITS = CATEGORIES.flatMap((c) => c.traits.map((t) => t.label));
+    const STORAGE_KEY = 'rahul_voice_profile_v1';
+
+    const state = {
+      name: '',
+      brand: '',
+      contact: '',
+      selected: {},
+      top3: [],
+      topCustom: '',
+      never3: [],
+      neverCustom: '',
+      stayPrivate: '',
+      offLimits: ''
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && typeof saved === 'object') Object.assign(state, saved);
+    } catch {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function trackEvent(name, props) {
+      if (window.posthog && typeof window.posthog.capture === 'function') {
+        window.posthog.capture(name, props || {});
+      }
+    }
+
+    // Mount all 6 trait category blocks
+    const root = document.getElementById('categories-root');
+    root.innerHTML = CATEGORIES.map((cat) => {
+      const cards = cat.traits.map((t, i) => {
+        const key = `${cat.id}:${t.label}`;
+        const id = `t-${cat.id}-${i}`;
+        const descHtml = t.desc ? `<span>${t.desc}</span>` : '';
+        return `
+          <label class="trait-card" for="${id}">
+            <input type="checkbox" id="${id}" data-cat="${cat.id}" data-label="${t.label.replace(/"/g, '&quot;')}">
+            <span class="trait-check" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+            <span class="trait-text"><strong>${t.label}</strong>${descHtml}</span>
+          </label>
+        `;
+      }).join('');
+      return `
+        <section class="block" id="cat-${cat.id}" aria-labelledby="h-${cat.id}">
+          <div class="block-head">
+            <div>
+              <span class="block-num">Category ${cat.title.split('.')[0]} of 6</span>
+              <h2 id="h-${cat.id}">${cat.title.replace(/^\d+\.\s*/, '')}</h2>
+            </div>
+            <span class="block-count" id="count-${cat.id}">0 selected</span>
+          </div>
+          <div class="trait-grid">${cards}</div>
+        </section>
+      `;
+    }).join('');
+
+    // Form elements
+    const elName = document.getElementById('client-name');
+    const elBrand = document.getElementById('client-brand');
+    const elContact = document.getElementById('client-contact');
+    const elTopPool = document.getElementById('top-pool');
+    const elTopCount = document.getElementById('top-count');
+    const elTopCustom = document.getElementById('top-custom');
+    const elNeverPool = document.getElementById('never-pool');
+    const elNeverCount = document.getElementById('never-count');
+    const elNeverCustom = document.getElementById('never-custom');
+    const elPrivate = document.getElementById('stay-private');
+    const elOffLimits = document.getElementById('off-limits');
+    const elSummary = document.getElementById('summary-preview');
+    const elStatus = document.getElementById('form-status');
+    const elDockTraits = document.getElementById('dock-traits');
+    const elDockCats = document.getElementById('dock-cats');
+    const elProgress = document.getElementById('progress-bar');
+
+    // Hydrate inputs
+    elName.value = state.name || '';
+    elBrand.value = state.brand || '';
+    elContact.value = state.contact || '';
+    elTopCustom.value = state.topCustom || '';
+    elNeverCustom.value = state.neverCustom || '';
+    elPrivate.value = state.stayPrivate || '';
+    elOffLimits.value = state.offLimits || '';
+
+    const checkboxes = Array.from(document.querySelectorAll('#categories-root input[type="checkbox"]'));
+    checkboxes.forEach((cb) => {
+      const cat = cb.dataset.cat;
+      const list = Array.isArray(state.selected[cat]) ? state.selected[cat] : [];
+      cb.checked = list.includes(cb.dataset.label);
+      cb.addEventListener('change', () => {
+        const current = new Set(Array.isArray(state.selected[cat]) ? state.selected[cat] : []);
+        if (cb.checked) current.add(cb.dataset.label);
+        else {
+          current.delete(cb.dataset.label);
+          state.top3 = state.top3.filter((x) => x !== cb.dataset.label);
+        }
+        state.selected[cat] = Array.from(current);
+        saveState();
+        renderAll();
+      });
+    });
+
+    function getAllTicked() {
+      return CATEGORIES.flatMap((c) => Array.isArray(state.selected[c.id]) ? state.selected[c.id] : []);
+    }
+
+    function buildReport() {
+      const lines = ['VOICE PROFILE - GHOSTWRITING ONBOARDING'];
+      if (state.name.trim()) lines.push(`Client: ${state.name.trim()}`);
+      if (state.brand.trim()) lines.push(`Brand / Handle: ${state.brand.trim()}`);
+      if (state.contact.trim()) lines.push(`Contact: ${state.contact.trim()}`);
+      lines.push('');
+
+      CATEGORIES.forEach((c) => {
+        const picks = Array.isArray(state.selected[c.id]) ? state.selected[c.id] : [];
+        lines.push(`${c.title}: ${picks.length ? picks.join(', ') : '(none ticked)'}`);
+      });
+
+      lines.push('');
+      lines.push('NARROW IT DOWN');
+      const topParts = [...state.top3];
+      if (state.topCustom.trim()) topParts.push(state.topCustom.trim());
+      lines.push(`Top 3 most like me: ${topParts.length ? topParts.join(', ') : '-'}`);
+
+      const neverParts = [...state.never3];
+      if (state.neverCustom.trim()) neverParts.push(state.neverCustom.trim());
+      lines.push(`3 traits to avoid: ${neverParts.length ? neverParts.join(', ') : '-'}`);
+
+      lines.push(`Stay off public posts: ${state.stayPrivate.trim() || '-'}`);
+      lines.push(`Topics off limits: ${state.offLimits.trim() || '-'}`);
+      return lines.join('\n');
+    }
+
+    function renderAll() {
+      let totalTicked = 0;
+      let filledCats = 0;
+
+      CATEGORIES.forEach((c) => {
+        const count = Array.isArray(state.selected[c.id]) ? state.selected[c.id].length : 0;
+        totalTicked += count;
+        if (count > 0) filledCats += 1;
+        const badge = document.getElementById(`count-${c.id}`);
+        if (badge) {
+          badge.textContent = count === 0 ? '0 selected' : `${count} selected`;
+          badge.classList.toggle('has-picks', count > 0);
+        }
+      });
+
+      // Prune stale picks
+      const ticked = getAllTicked();
+      state.top3 = state.top3.filter((label) => ticked.includes(label)).slice(0, 3);
+      state.never3 = state.never3.filter((label) => !ticked.includes(label)).slice(0, 3);
+
+      // Top 3 pool (from ticked traits)
+      elTopCount.textContent = `${state.top3.length} / 3 picked`;
+      if (!ticked.length) {
+        elTopPool.innerHTML = '<span class="chip-empty">Tick some traits in sections 1 to 6 above, then pick your top 3 here.</span>';
+      } else {
+        elTopPool.innerHTML = ticked.map((label) => {
+          const on = state.top3.includes(label);
+          const disabled = !on && state.top3.length >= 3;
+          return `<button type="button" class="pick-chip ${on ? 'is-top' : ''}" data-top="${label.replace(/"/g, '&quot;')}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+        }).join('');
+        elTopPool.querySelectorAll('[data-top]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const label = btn.dataset.top;
+            if (state.top3.includes(label)) state.top3 = state.top3.filter((x) => x !== label);
+            else if (state.top3.length < 3) state.top3.push(label);
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      // Never 3 pool (from unticked traits)
+      const neverCandidates = ALL_TRAITS.filter((label) => !ticked.includes(label));
+      elNeverCount.textContent = `${state.never3.length} / 3 picked`;
+      elNeverPool.innerHTML = neverCandidates.map((label) => {
+        const on = state.never3.includes(label);
+        const disabled = !on && state.never3.length >= 3;
+        return `<button type="button" class="pick-chip ${on ? 'is-never' : ''}" data-never="${label.replace(/"/g, '&quot;')}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+      }).join('');
+      elNeverPool.querySelectorAll('[data-never]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const label = btn.dataset.never;
+          if (state.never3.includes(label)) state.never3 = state.never3.filter((x) => x !== label);
+          else if (state.never3.length < 3) state.never3.push(label);
+          saveState();
+          renderAll();
+        });
+      });
+
+      // Dock & progress bar (6 categories + 2 required-feeling narrow steps)
+      elDockTraits.textContent = totalTicked;
+      elDockCats.textContent = `${filledCats}/6`;
+      const narrowDone = (state.top3.length > 0 || state.topCustom.trim() ? 1 : 0) + (state.never3.length > 0 || state.neverCustom.trim() ? 1 : 0);
+      const pct = Math.min(100, Math.round(((filledCats + narrowDone) / 8) * 100));
+      elProgress.style.width = `${pct}%`;
+
+      elSummary.textContent = buildReport();
+    }
+
+    // Bind text fields
+    [
+      [elName, 'name'],
+      [elBrand, 'brand'],
+      [elContact, 'contact'],
+      [elTopCustom, 'topCustom'],
+      [elNeverCustom, 'neverCustom'],
+      [elPrivate, 'stayPrivate'],
+      [elOffLimits, 'offLimits']
+    ].forEach(([el, key]) => {
+      el.addEventListener('input', () => {
+        state[key] = el.value;
+        saveState();
+        renderAll();
+      });
+    });
+
+    function checkReady() {
+      if (!state.name.trim()) {
+        elStatus.textContent = 'Please add your name at the top first.';
+        elName.focus();
+        elName.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+      }
+      if (getAllTicked().length === 0) {
+        elStatus.textContent = 'Tick at least one trait before sending.';
+        document.getElementById('cat-attitude').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return false;
+      }
+      return true;
+    }
+
+    // Copy helper
+    async function copyText(str) {
+      try {
+        await navigator.clipboard.writeText(str);
+      } catch {
+        const t = document.createElement('textarea');
+        t.value = str;
+        t.style.position = 'fixed';
+        t.style.opacity = '0';
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        t.remove();
+      }
+    }
+
+    document.getElementById('send-wa').addEventListener('click', () => {
+      if (!checkReady()) return;
+      const report = buildReport();
+      trackEvent('voice_profile_submitted', { channel: 'whatsapp', total_selected: getAllTicked().length });
+      const url = `https://wa.me/918075837653?text=${encodeURIComponent(report)}`;
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) window.location.href = url;
+      elStatus.textContent = 'Opening WhatsApp with your Voice Profile ready.';
+    });
+
+    document.getElementById('send-email').addEventListener('click', () => {
+      if (!checkReady()) return;
+      const to = 'rahulpnair12@gmail.com';
+      const subject = `Voice Profile - ${state.name.trim()}`;
+      const body = buildReport();
+      const encTo = encodeURIComponent(to);
+      const encSub = encodeURIComponent(subject);
+      const encBody = encodeURIComponent(body);
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const mailtoUrl = `mailto:${to}?subject=${encSub}&body=${encBody}`;
+
+      trackEvent('voice_profile_submitted', {
+        channel: isIOS ? 'gmail_ios' : isAndroid ? 'gmail_android' : 'gmail_web',
+        total_selected: getAllTicked().length
+      });
+
+      if (isIOS) {
+        let leftPage = false;
+        const onLeave = () => { leftPage = true; };
+        const onVis = () => { if (document.hidden) leftPage = true; };
+        window.addEventListener('pagehide', onLeave, { once: true });
+        document.addEventListener('visibilitychange', onVis);
+        window.location.href = `googlegmail:///co?to=${encTo}&subject=${encSub}&body=${encBody}`;
+        elStatus.textContent = 'Opening Gmail with your Voice Profile ready.';
+        setTimeout(() => {
+          document.removeEventListener('visibilitychange', onVis);
+          window.removeEventListener('pagehide', onLeave);
+          if (!leftPage && !document.hidden) window.location.href = mailtoUrl;
+        }, 1200);
+        return;
+      }
+
+      if (isAndroid) {
+        const androidGmail = `intent:${to}?subject=${encSub}&body=${encBody}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(mailtoUrl)};end`;
+        window.location.href = androidGmail;
+        elStatus.textContent = 'Opening Gmail with your Voice Profile ready.';
+        return;
+      }
+
+      const gmailWeb = `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSub}&body=${encBody}`;
+      const win = window.open(gmailWeb, '_blank', 'noopener,noreferrer');
+      if (!win) window.location.href = gmailWeb;
+      elStatus.textContent = 'Opening Gmail with your Voice Profile ready.';
+    });
+
+    const copyBtn = document.getElementById('copy-summary');
+    copyBtn.addEventListener('click', async () => {
+      await copyText(buildReport());
+      trackEvent('voice_profile_copied', { total_selected: getAllTicked().length });
+      const label = copyBtn.querySelector('span');
+      label.textContent = 'Copied!';
+      elStatus.textContent = 'Summary copied. Paste it anywhere you like.';
+      setTimeout(() => {
+        label.textContent = 'Copy Summary';
+        elStatus.textContent = '';
+      }, 2200);
+    });
+
+    document.getElementById('print-pdf').addEventListener('click', () => {
+      trackEvent('voice_profile_printed', { total_selected: getAllTicked().length });
+      window.print();
+    });
+
+    document.getElementById('reset-form').addEventListener('click', () => {
+      if (!confirm('Clear all your answers and start over?')) return;
+      state.name = '';
+      state.brand = '';
+      state.contact = '';
+      state.selected = {};
+      state.top3 = [];
+      state.topCustom = '';
+      state.never3 = [];
+      state.neverCustom = '';
+      state.stayPrivate = '';
+      state.offLimits = '';
+      elName.value = '';
+      elBrand.value = '';
+      elContact.value = '';
+      elTopCustom.value = '';
+      elNeverCustom.value = '';
+      elPrivate.value = '';
+      elOffLimits.value = '';
+      checkboxes.forEach((cb) => { cb.checked = false; });
+      saveState();
+      renderAll();
+      elStatus.textContent = 'Answers cleared.';
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
