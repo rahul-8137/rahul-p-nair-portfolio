@@ -767,8 +767,7 @@
 
     const ALL_TRAITS = CATEGORIES.flatMap((c) => c.traits.map((t) => t.label));
     const STORAGE_KEY = 'rahul_voice_profile_v1';
-    // Paste your Formspree endpoint URL here (e.g. 'https://formspree.io/f/xxxxxxxx')
-    const FORM_ENDPOINT = '';
+    const FORM_ENDPOINT = 'https://formspree.io/f/xdezydea';
 
     const state = {
       name: '',
@@ -790,6 +789,13 @@
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    let startedTracked = false;
+    function markStarted() {
+      if (startedTracked) return;
+      startedTracked = true;
+      trackEvent('voice_profile_started');
     }
 
     function trackEvent(name, props) {
@@ -867,6 +873,7 @@
           state.top3 = state.top3.filter((x) => x !== cb.dataset.label);
         }
         state.selected[cat] = Array.from(current);
+        markStarted();
         saveState();
         renderAll();
       });
@@ -984,6 +991,7 @@
     ].forEach(([el, key]) => {
       el.addEventListener('input', () => {
         state[key] = el.value;
+        if (el.value.trim()) markStarted();
         saveState();
         renderAll();
       });
@@ -1062,10 +1070,11 @@
         }
 
         trackEvent('voice_profile_submitted', {
-          channel: 'form_portal',
+          channel: 'formspree',
           total_selected: getAllTicked().length,
           top_three: state.top3,
-          never_traits: state.never3
+          never_traits: state.never3,
+          client_name: state.name.trim()
         });
 
         elSuccessMsg.textContent = `Thanks, ${state.name.trim()}. I’ve received your Voice Profile and will use it to match your voice.`;
@@ -1074,6 +1083,7 @@
         elProgress.style.width = '100%';
         document.getElementById('send-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (err) {
+        trackEvent('voice_profile_submit_failed', { error: String(err && err.message || err) });
         elStatus.textContent = 'Something went wrong while submitting. Please try again in a moment.';
       } finally {
         elSubmitBtn.disabled = false;
